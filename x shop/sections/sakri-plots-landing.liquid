@@ -1,0 +1,2028 @@
+{%- comment -%}
+  Premium Shopify Landing Page: Sakri Plots, Bilaspur
+  Design Style: Modern Luxury Real Estate with Golden-Green Palette
+  Developed by Antigravity
+{%- endcomment -%}
+
+<!-- Load Premium Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<div id="SakriPlotsLanding-{{ section.id }}" class="sakri-plots-landing" style="
+  --primary-color: {{ section.settings.primary_color }};
+  --accent-color: {{ section.settings.accent_color }};
+  --bg-light: {{ section.settings.bg_light }};
+  --text-dark: {{ section.settings.text_dark }};
+  --text-light: {{ section.settings.text_light }};
+  --gold-glow: rgba(195, 155, 75, 0.3);
+  --green-glow: rgba(8, 44, 22, 0.15);
+">
+
+  <!-- Header Navigation -->
+  <header class="luxury-header">
+    <div class="header-container">
+      <div class="logo-area">
+        {% if section.settings.logo != blank %}
+          <img src="{{ section.settings.logo | image_url: width: 300 }}" alt="{{ section.settings.brand_name }}" class="brand-logo" width="auto" height="auto">
+        {% else %}
+          <span class="brand-name-text">{{ section.settings.brand_name }}</span>
+        {% endif %}
+      </div>
+      <div class="header-actions">
+        <a href="tel:{{ section.settings.phone_number | replace: ' ', '' }}" class="header-phone-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          <span class="phone-number-text">{{ section.settings.phone_number }}</span>
+        </a>
+        <a href="#lead-form-section" class="btn btn-gold nav-cta-btn">Book Free Site Visit</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" style="background-image: linear-gradient(rgba(8, 44, 22, 0.75), rgba(8, 44, 22, 0.65)), url('{% if section.settings.hero_bg != blank %}{{ section.settings.hero_bg | image_url: width: 2000 }}{% else %}{{ 'sakri-plots-bg.png' | asset_url }}{% endif %}');">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <span class="hero-tagline"><span class="gold-accent-bullet"></span> {{ section.settings.hero_tagline }}</span>
+        <h1 class="hero-title">{{ section.settings.hero_title_hindi }}<br><span class="highlight-gold">{{ section.settings.hero_title_english }}</span></h1>
+        <p class="hero-subtitle">{{ section.settings.hero_subtitle }}</p>
+        
+        <div class="hero-badges">
+          <div class="hero-badge-item">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <span>Diverted Land (Residential)</span>
+          </div>
+          <div class="hero-badge-item">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <span>RERA Approved Project</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#lead-form-section" class="btn btn-gold btn-large pulsate">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            Book Free Site Visit
+          </a>
+          <a href="https://wa.me/{{ section.settings.whatsapp_number | replace: ' ', '' | replace: '+', '' }}?text=Hi!+I'm+interested+in+your+premium+residential+plots+in+Sakri,+Bilaspur.+Please+share+pricing+and+layout+details." target="_blank" class="btn btn-whatsapp btn-large">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.625 1.451 5.403.002 9.803-4.394 9.805-9.799.002-2.618-1.016-5.08-2.87-6.935C16.353 1.992 13.9 1.01 11.999 1.01c-5.41 0-9.81 4.403-9.813 9.813-.001 1.542.392 3.05 1.134 4.364l-1.004 3.666 3.754-.984zm11.512-7.057c-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.568-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/></svg>
+            WhatsApp Now
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-wave">
+      <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,3,57.05,11.5,84.1,18.06,142.75,32.33,205.83,67.52,321.39,56.44Z" fill="var(--bg-light)"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Plot Highlights Section -->
+  <section class="highlights-section py-large">
+    <div class="container">
+      <div class="section-title-wrap text-center">
+        <span class="section-subtitle">PROJECT FEATURES</span>
+        <h2 class="section-title">Exclusive Plot Highlights</h2>
+        <div class="title-gold-divider"></div>
+      </div>
+
+      <div class="highlights-grid">
+        {%- comment -%} Highlight 1 - Plot Sizes {%- endcomment -%}
+        <div class="highlight-card">
+          <div class="icon-container">
+            <svg viewBox="0 0 24 24" width="36" height="36" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M3 3h18v18H3z"></path><path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path></svg>
+          </div>
+          <h3>Premium Plot Sizes</h3>
+          <p class="highlight-desc">Choose from versatile shapes and dimensions ranging from <strong>1,000 to 3,000 Sq. Ft.</strong> perfect for independent luxury home design.</p>
+          <div class="card-badge">Flexible Sizes</div>
+        </div>
+
+        {%- comment -%} Highlight 2 - Road Connectivity {%- endcomment -%}
+        <div class="highlight-card">
+          <div class="icon-container">
+            <svg viewBox="0 0 24 24" width="36" height="36" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M22 12H2M12 2v20M2 17h20M2 7h20"></path></svg>
+          </div>
+          <h3>Wide Arterial Roads</h3>
+          <p class="highlight-desc">Experience smooth transit with fully-developed <strong>30 Ft. and 40 Ft. wide</strong> tree-lined internal roads connecting to the highway.</p>
+          <div class="card-badge">Wide Internal Roads</div>
+        </div>
+
+        {%- comment -%} Highlight 3 - Legal / Registry Ready {%- endcomment -%}
+        <div class="highlight-card">
+          <div class="icon-container">
+            <svg viewBox="0 0 24 24" width="36" height="36" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          </div>
+          <h3>Diverted & Registry Ready</h3>
+          <p class="highlight-desc">Zero legal hassles. 100% diverted residential land with <strong>immediate registry, mutation (dakhil-kharij)</strong> and crystal-clear titles.</p>
+          <div class="card-badge">Registry Ready</div>
+        </div>
+
+        {%- comment -%} Highlight 4 - Investment Advantage {%- endcomment -%}
+        <div class="highlight-card">
+          <div class="icon-container">
+            <svg viewBox="0 0 24 24" width="36" height="36" stroke="currentColor" stroke-width="1.5" fill="none"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          </div>
+          <h3>Unbeatable Investment</h3>
+          <p class="highlight-desc">Sakri is Bilaspur’s fastest-growing corridor. Buying land here guarantees <strong>exceptional appreciation</strong> within the next 2-3 years.</p>
+          <div class="card-badge">High ROI Potential</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Invest in Sakri Section -->
+  <section class="why-invest-section py-large bg-light">
+    <div class="container invest-container">
+      <div class="invest-visual">
+        <div class="visual-stack">
+          <div class="main-visual-img" style="background-image: url('{% if section.settings.invest_img != blank %}{{ section.settings.invest_img | image_url: width: 1000 }}{% else %}{{ 'sakri-plots-bg.png' | asset_url }}{% endif %}');">
+            <div class="visual-overlay"></div>
+          </div>
+          <div class="metric-glass-card">
+            <h4>4.8★</h4>
+            <p>Rated by 150+ Happy Plot Owners</p>
+          </div>
+          <div class="metric-glass-card secondary-metric">
+            <h4>2.5X+</h4>
+            <p>Appreciation Projected by 2028</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="invest-content">
+        <span class="section-subtitle">INVESTMENT DESTINATION</span>
+        <h2 class="section-title">Why Choose Sakri, Bilaspur?</h2>
+        <div class="title-gold-divider align-left"></div>
+        <p class="section-desc-para">Sakri has emerged as the premier premium educational and residential hotspot in Bilaspur, Chhattisgarh. With strategic infrastructure developments, it offers the perfect balance of green serene living and urban connectivity.</p>
+        
+        <div class="invest-points-list">
+          <div class="invest-point-item">
+            <div class="bullet-gold-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div>
+              <h5>Fast-Growing Residential Corridor</h5>
+              <p>Sakri is receiving major government attention, with expansion of city limits, premium lifestyle spaces, and wide road widening projects.</p>
+            </div>
+          </div>
+          <div class="invest-point-item">
+            <div class="bullet-gold-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div>
+              <h5>Perfect City Connectivity</h5>
+              <p>Just a short drive (15 minutes) from the heart of Bilaspur City, ensuring seamless access to shopping, train junctions, and central offices.</p>
+            </div>
+          </div>
+          <div class="invest-point-item">
+            <div class="bullet-gold-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div>
+              <h5>Peaceful, Natural Haven</h5>
+              <p>Away from city congestion, pollution, and noise, offering families a calm, fresh-air environment to build their multi-generational homes.</p>
+            </div>
+          </div>
+          <div class="invest-point-item">
+            <div class="bullet-gold-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div>
+              <h5>World-Class Planned Amenities</h5>
+              <p>Equipped with complete modern infrastructure like dedicated electricity transformers, standard water connectivity, secure gated entry, and drainage system.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nearby Landmarks Section -->
+  <section class="landmarks-section py-large">
+    <div class="container">
+      <div class="section-title-wrap text-center">
+        <span class="section-subtitle">CONVENIENCE REDEFINED</span>
+        <h2 class="section-title">Connectivity & Nearby Landmarks</h2>
+        <div class="title-gold-divider"></div>
+        <p class="section-intro text-center">Everything you and your family need is located just minutes away from your dream plot.</p>
+      </div>
+
+      <div class="landmarks-grid">
+        <!-- Schools -->
+        <div class="landmark-card">
+          <div class="landmark-icon-circle">
+            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path></svg>
+          </div>
+          <div class="landmark-text-area">
+            <h4>Premium Schools & Colleges</h4>
+            <p>Delhi Public School (DPS), DAV Public School, and prominent engineering and pharmacy institutions are nearby.</p>
+            <span class="landmark-distance">5 - 10 Mins Drive</span>
+          </div>
+        </div>
+
+        <!-- Hospitals -->
+        <div class="landmark-card">
+          <div class="landmark-icon-circle">
+            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+          </div>
+          <div class="landmark-text-area">
+            <h4>Emergency Healthcare</h4>
+            <p>Top-tier multi-specialty hospitals, including Apollo Hospital and prominent government health centers, are accessible.</p>
+            <span class="landmark-distance">10 Mins Drive</span>
+          </div>
+        </div>
+
+        <!-- Railway Station -->
+        <div class="landmark-card">
+          <div class="landmark-icon-circle">
+            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><rect x="4" y="3" width="16" height="18" rx="2"></rect><rect x="6" y="8" width="12" height="6"></rect><line x1="8" y1="18" x2="8" y2="18.01"></line><line x1="16" y1="18" x2="16" y2="18.01"></line><path d="M12 3h.01M6 21v1M18 21v1"></path></svg>
+          </div>
+          <div class="landmark-text-area">
+            <h4>Bilaspur Junction</h4>
+            <p>Easy commute to the Bilaspur Railway Junction, connecting you smoothly to major national routes.</p>
+            <span class="landmark-distance">20 Mins Drive</span>
+          </div>
+        </div>
+
+        <!-- Markets & Malls -->
+        <div class="landmark-card">
+          <div class="landmark-icon-circle">
+            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          </div>
+          <div class="landmark-text-area">
+            <h4>Markets & Leisure Malls</h4>
+            <p>Very close to the bustling Sakri Daily Market and popular shopping hubs like Rama Magneto Mall for weekly needs.</p>
+            <span class="landmark-distance">10 - 15 Mins Drive</span>
+          </div>
+        </div>
+
+        <!-- Main Roads/Highways -->
+        <div class="landmark-card">
+          <div class="landmark-icon-circle">
+            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 12h18M3 6h18M3 18h18M12 2v20"></path></svg>
+          </div>
+          <div class="landmark-text-area">
+            <h4>NH 130A Highway</h4>
+            <p>Excellent road connectivity with direct, fast access to the Bilaspur-Mungeli National Highway.</p>
+            <span class="landmark-distance">2 Mins Drive</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Google Map Embed Section -->
+  <section class="map-section py-large bg-light">
+    <div class="container map-container">
+      <div class="map-info">
+        <span class="section-subtitle">VISIT THE LOCATION</span>
+        <h2 class="section-title">Prime Sakri Location Map</h2>
+        <div class="title-gold-divider align-left"></div>
+        <p class="section-desc-para">Experience the layout size, adjacent developments, and road widths firsthand. Reach the site hassle-free via pre-marked Google Maps directions or take a guided tour with our executive.</p>
+        
+        <div class="map-detail-card">
+          <div class="detail-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          </div>
+          <div>
+            <h6>Project Address</h6>
+            <p>Sakri Ring Road Bypass Area, adjacent to NH 130A, Bilaspur, Chhattisgarh - 495001</p>
+          </div>
+        </div>
+
+        <a href="https://maps.app.goo.gl/kF9s55tK1R3wD9bA7" target="_blank" class="btn btn-gold map-directions-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+          Get GPS Directions
+        </a>
+      </div>
+
+      <div class="map-iframe-wrapper">
+        <iframe 
+          src="{{ section.settings.google_map_embed_url }}" 
+          width="100%" 
+          height="100%" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section py-large">
+    <div class="container">
+      <div class="section-title-wrap text-center">
+        <span class="section-subtitle">TESTIMONIALS</span>
+        <h2 class="section-title">What Our Happy Buyers Say</h2>
+        <div class="title-gold-divider"></div>
+        <p class="section-intro text-center">Join 150+ satisfied families who have successfully bought registry-ready plots here.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <!-- Review 1 -->
+        <div class="testimonial-card">
+          <div class="rating-stars">★★★★★</div>
+          <p class="testimonial-text">"I bought a 1,500 Sq. Ft. plot in Sakri to build my retirement home. The registry process was completely clean and transparent. The location is peaceful and surrounded by lush green landscapes."</p>
+          <div class="buyer-profile">
+            <div class="avatar-fallback">RS</div>
+            <div>
+              <h5>Rajesh Sahu</h5>
+              <span class="buyer-tag">Government Officer (Dream Home Buyer)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="testimonial-card">
+          <div class="rating-stars">★★★★★</div>
+          <p class="testimonial-text">"Sakri is experiencing remarkable land price appreciation. Buying three plots here has been my best real estate decision in Bilaspur. The road planning and gated boundary are exactly as promised."</p>
+          <div class="buyer-profile">
+            <div class="avatar-fallback">AV</div>
+            <div>
+              <h5>Dr. Amit Verma</h5>
+              <span class="buyer-tag">Senior Radiologist (Property Investor)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="testimonial-card">
+          <div class="rating-stars">★★★★★</div>
+          <p class="testimonial-text">"As a first-time land buyer, I was highly concerned about paperwork. The developers handled the registry and mutation flawlessly and guided me through easy monthly payment plans. Highly reliable team!"</p>
+          <div class="buyer-profile">
+            <div class="avatar-fallback">SD</div>
+            <div>
+              <h5>Mrs. Sunita Dewangan</h5>
+              <span class="buyer-tag">Teacher (First-Time Buyer)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lead Capture Form Section -->
+  <section id="lead-form-section" class="lead-form-section py-large bg-light">
+    <div class="container form-max-width">
+      <div class="form-card-wrapper">
+        <div class="form-info-side">
+          <span class="section-subtitle light-text">LEAVE AN INQUIRY</span>
+          <h2 class="form-side-title text-white">Secure Your Dream Plot Today</h2>
+          <p class="text-white-muted">Schedule a free VIP site visit with free pickup/drop service across Bilaspur. Fill in your details and our team will get in touch with you within 30 minutes.</p>
+          
+          <div class="form-perks-list">
+            <div class="perk-item">
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Free Luxury Cab Pickup & Drop for Site Visit</span>
+            </div>
+            <div class="perk-item">
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Instant Bank Loan & Flexible EMI Options Available</span>
+            </div>
+            <div class="perk-item">
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Special Cash Discount on Spot Booking</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-inputs-side">
+          <h3 class="form-box-title">Request Pricing & Book Visit</h3>
+          
+          {% form 'contact', id: 'sakriPlotsContactForm' %}
+            {% if form.posted_successfully? %}
+              <div class="form-success-alert">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <span>Dhanyawad! We have received your request. Our booking manager will call you shortly.</span>
+              </div>
+            {% elsif form.errors %}
+              <div class="form-error-alert">
+                <span>Please correct the errors below and try again.</span>
+              </div>
+            {% endif %}
+
+            <div class="input-row">
+              <div class="input-field-group">
+                <label for="ContactFormName">Full Name / आपका नाम *</label>
+                <input type="text" id="ContactFormName" name="contact[name]" placeholder="Enter your full name" required value="{% if form.name %}{{ form.name }}{% endif %}">
+              </div>
+            </div>
+
+            <div class="input-row grid-2-col">
+              <div class="input-field-group">
+                <label for="ContactFormPhone">Phone Number / मोबाइल नंबर *</label>
+                <input type="tel" id="ContactFormPhone" name="contact[phone]" placeholder="10-digit mobile number" required pattern="[0-9]{10}" title="Please enter a valid 10-digit phone number" value="{% if form.phone %}{{ form.phone }}{% endif %}">
+              </div>
+              <div class="input-field-group">
+                <label for="ContactFormCity">Your Current City / आपका शहर *</label>
+                <input type="text" id="ContactFormCity" name="contact[city]" placeholder="e.g. Bilaspur, Raipur" required>
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="input-field-group">
+                <label for="ContactFormBudget">Estimated Investment Budget / आपका बजट *</label>
+                <select id="ContactFormBudget" name="contact[budget]" required>
+                  <option value="" disabled selected>Select your budget range</option>
+                  <option value="Under 10 Lakhs">Under ₹10 Lakhs</option>
+                  <option value="10 to 15 Lakhs">₹10 Lakhs - ₹15 Lakhs</option>
+                  <option value="15 to 25 Lakhs">₹15 Lakhs - ₹25 Lakhs</option>
+                  <option value="25 Lakhs Plus">₹25 Lakhs & Above</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="input-field-group">
+                <label for="ContactFormMessage">Message (Optional) / संदेश</label>
+                <textarea rows="3" id="ContactFormMessage" name="contact[body]" placeholder="Any specific requirements (e.g. corner plot, immediate construction)...">{% if form.body %}{{ form.body }}{% endif %}</textarea>
+              </div>
+            </div>
+
+            <input type="hidden" name="contact[lead_source]" value="Sakri Plots Landing Page Meta Ad">
+
+            <button type="submit" class="btn btn-gold btn-full-width form-submit-btn">
+              <span>Submit Request & Book Free Visit</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+          {% endform %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section py-large">
+    <div class="container max-width-800">
+      <div class="section-title-wrap text-center">
+        <span class="section-subtitle">FAQ</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="title-gold-divider"></div>
+        <p class="section-intro text-center">Have questions? Here are quick transparent answers to our most popular queries.</p>
+      </div>
+
+      <div class="faq-accordion-container">
+        <!-- FAQ 1 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>What is the registry and diversion status of the plots?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            <p>All plots in our Sakri project are 100% diverted (residential diversion complete) with crystalline title clearances. You can execute spot registry and immediate mutation (Dakhil-Kharij) upon purchase completion. We provide all title documents for legal vetting by your lawyer.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Are bank loans and EMI options available?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Yes, bank loans are available from major public and private banks. We have pre-approved files with multiple financial institutions to facilitate fast loan approvals. Additionally, flexible self-funded short-term payment schedules (EMIs) can be tailored based on spot payment advances.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>How can I book a free site visit?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Booking a site visit is completely free! You can submit the Inquiry form above or click on "WhatsApp Now" to text us. We offer complimentary private cab pickups and drop-backs from your home or office anywhere across Bilaspur at your preferred timing, seven days a week.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>What are the available plot sizes and dimensions?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            <p>We offer modular sizes to fit different budgets and luxury construction requirements: 1,000 Sq. Ft. (e.g., 20x50), 1,200 Sq. Ft. (e.g., 24x50), 1,500 Sq. Ft. (e.g., 30x50), 2,000 Sq. Ft. and 3,000 Sq. Ft. Corner plots and double-side road plots are also available on a first-come, first-served basis.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>What infrastructure amenities are guaranteed with the plot?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Our project features modern developments including wide concrete/asphalt internal roads (30ft & 40ft), standard electrical cabling and dedicated transformers, water pipelines connected to each plot, standard open drainage lines, decorative street lighting, a secure entrance gate, and a complete boundary wall surrounding the development.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Footer / Trust Seals -->
+  <footer class="luxury-footer py-medium">
+    <div class="container text-center">
+      <h3 class="brand-footer-text">{{ section.settings.brand_name }}</h3>
+      <p class="footer-tagline">Exquisite Living & Strategic Investments in Chhattisgarh</p>
+      
+      <div class="trust-icons-row">
+        <div class="trust-badge">
+          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <span>100% Safe Registry</span>
+        </div>
+        <div class="trust-badge">
+          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span>RERA Approved</span>
+        </div>
+        <div class="trust-badge">
+          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          <span>Diverted Land</span>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+      <p class="copyright-text">© {{ 'now' | date: '%Y' }} {{ section.settings.brand_name }}. All Rights Reserved. Designed for High-Converting Meta Ads Campaigns.</p>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom CTA (Mobile Only) & Floating WhatsApp -->
+  <div class="floating-whatsapp-container">
+    <a href="https://wa.me/{{ section.settings.whatsapp_number | replace: ' ', '' | replace: '+', '' }}?text=Hi!+I'm+interested+in+your+premium+residential+plots+in+Sakri,+Bilaspur.+Please+share+pricing+and+layout+details." target="_blank" class="whatsapp-sticky-icon" aria-label="Chat on WhatsApp">
+      <svg viewBox="0 0 24 24" fill="white" width="30" height="30"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.625 1.451 5.403.002 9.803-4.394 9.805-9.799.002-2.618-1.016-5.08-2.87-6.935C16.353 1.992 13.9 1.01 11.999 1.01c-5.41 0-9.81 4.403-9.813 9.813-.001 1.542.392 3.05 1.134 4.364l-1.004 3.666 3.754-.984zm11.512-7.057c-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.568-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/></svg>
+    </a>
+  </div>
+
+  <div class="mobile-sticky-cta-bar">
+    <a href="tel:{{ section.settings.phone_number | replace: ' ', '' }}" class="sticky-cta-btn sticky-call">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+      <span>Call Builder</span>
+    </a>
+    <a href="#lead-form-section" class="sticky-cta-btn sticky-book">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      <span>Book Visit</span>
+    </a>
+  </div>
+
+</div>
+
+<!-- Interactive JavaScript logic (Collapsible Accordion FAQs, Smooth Scrolls) -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // 1. Interactive Accordion for FAQs
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    
+    faqQuestions.forEach(question => {
+      question.addEventListener('click', function() {
+        const item = this.parentElement;
+        const answer = item.querySelector('.faq-answer');
+        const isActive = item.classList.contains('active');
+        
+        // Close all other FAQs
+        document.querySelectorAll('.faq-item').forEach(faqItem => {
+          faqItem.classList.remove('active');
+          const ans = faqItem.querySelector('.faq-answer');
+          ans.style.maxHeight = null;
+        });
+
+        // Toggle current FAQ
+        if (!isActive) {
+          item.classList.add('active');
+          answer.style.maxHeight = answer.scrollHeight + "px";
+        }
+      });
+    });
+
+    // 2. Smooth Scroll for Anchor Tags
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          targetElement.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  });
+</script>
+
+<!-- Modern Custom CSS Stylesheet for Scoped Styles -->
+<style>
+  /* Base & Reset tokens scoped to section container */
+  #SakriPlotsLanding-{{ section.id }} {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--white);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} h1, 
+  #SakriPlotsLanding-{{ section.id }} h2, 
+  #SakriPlotsLanding-{{ section.id }} h3, 
+  #SakriPlotsLanding-{{ section.id }} h4, 
+  #SakriPlotsLanding-{{ section.id }} h5, 
+  #SakriPlotsLanding-{{ section.id }} h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    margin: 0 0 15px 0;
+    letter-spacing: -0.02em;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} p {
+    margin: 0 0 15px 0;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--text-dark);
+    opacity: 0.85;
+  }
+
+  /* Utility Grid and Containers */
+  #SakriPlotsLanding-{{ section.id }} .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .max-width-800 {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .form-max-width {
+    max-width: 1050px;
+    margin: 0 auto;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .py-large {
+    padding: 90px 0;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .py-medium {
+    padding: 50px 0;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .bg-light {
+    background-color: var(--bg-light);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .text-center {
+    text-center: center;
+    text-align: center;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .highlight-gold {
+    color: var(--accent-color);
+  }
+
+  /* Typography / Dividers */
+  #SakriPlotsLanding-{{ section.id }} .section-title-wrap {
+    margin-bottom: 50px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .section-subtitle {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .section-subtitle.light-text {
+    color: var(--accent-color);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .section-title {
+    font-size: 38px;
+    color: var(--primary-color);
+    line-height: 1.25;
+    margin-bottom: 20px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .section-intro {
+    font-size: 18px;
+    color: var(--text-dark);
+    opacity: 0.75;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .title-gold-divider {
+    width: 60px;
+    height: 3px;
+    background-color: var(--accent-color);
+    margin: 15px auto 25px auto;
+    border-radius: 2px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .title-gold-divider.align-left {
+    margin: 15px 0 25px 0;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .section-desc-para {
+    font-size: 17px;
+    line-height: 1.7;
+    opacity: 0.8;
+  }
+
+  /* Interactive Elements / Buttons */
+  #SakriPlotsLanding-{{ section.id }} .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+    border: none;
+    box-sizing: border-box;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .btn-gold {
+    background-color: var(--accent-color);
+    color: var(--white);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .btn-gold:hover {
+    background-color: #b0893f;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px var(--gold-glow);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .btn-whatsapp {
+    background-color: #25D366;
+    color: var(--white);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .btn-whatsapp:hover {
+    background-color: #20ba59;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .btn-large {
+    padding: 16px 36px;
+    font-size: 16px;
+    border-radius: 12px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .btn-full-width {
+    width: 100%;
+  }
+
+  /* Micro animations */
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .pulsate {
+    animation: pulse 2.5s infinite ease-in-out;
+  }
+
+  /* Header Branding Nav */
+  #SakriPlotsLanding-{{ section.id }} .luxury-header {
+    background-color: var(--white);
+    border-bottom: 1px solid rgba(195, 155, 75, 0.15);
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .brand-name-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: -0.03em;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .brand-logo {
+    max-height: 45px;
+    width: auto;
+    display: block;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .header-phone-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .header-phone-link:hover {
+    color: var(--accent-color);
+  }
+
+  /* Hero Section styles */
+  #SakriPlotsLanding-{{ section.id }} .hero-section {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: var(--white);
+    padding: 120px 0 160px 0;
+    overflow: hidden;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .hero-container {
+    position: relative;
+    z-index: 2;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .hero-content {
+    max-width: 780px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .hero-tagline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 6px 16px;
+    border-radius: 30px;
+    border: 1px solid rgba(195, 155, 75, 0.3);
+    backdrop-filter: blur(5px);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .gold-accent-bullet {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--accent-color);
+    display: inline-block;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .hero-title {
+    font-size: 58px;
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 25px;
+    font-weight: 700;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .hero-subtitle {
+    font-size: 18px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 40px;
+    font-weight: 400;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 45px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .hero-badge-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    background: rgba(8, 44, 22, 0.6);
+    border: 1px solid rgba(195, 155, 75, 0.25);
+    padding: 8px 18px;
+    border-radius: 30px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .hero-badge-item svg {
+    color: var(--accent-color);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .hero-wave {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    transform: rotate(180deg);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .hero-wave svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 70px;
+  }
+
+  /* Highlights Section layout */
+  #SakriPlotsLanding-{{ section.id }} .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .highlight-card {
+    background-color: var(--white);
+    border: 1px solid rgba(195, 155, 75, 0.12);
+    border-radius: 16px;
+    padding: 35px 25px;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 10px 30px rgba(8, 44, 22, 0.02);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .highlight-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-color);
+    box-shadow: 0 20px 40px rgba(195, 155, 75, 0.08), 0 5px 15px rgba(8, 44, 22, 0.03);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .icon-container {
+    color: var(--accent-color);
+    background-color: var(--bg-light);
+    border: 1px solid rgba(195, 155, 75, 0.15);
+    width: 65px;
+    height: 65px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    transition: all 0.3s ease;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .highlight-card:hover .icon-container {
+    background-color: var(--primary-color);
+    color: var(--accent-color);
+    border-color: var(--primary-color);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .highlight-card h3 {
+    font-size: 21px;
+    color: var(--primary-color);
+    margin-bottom: 12px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .highlight-desc {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--text-dark);
+    opacity: 0.8;
+    margin-bottom: 0;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .card-badge {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-color);
+    background-color: rgba(195, 155, 75, 0.08);
+    padding: 3px 10px;
+    border-radius: 30px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  /* Why Invest In Sakri Section */
+  #SakriPlotsLanding-{{ section.id }} .invest-container {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 70px;
+    align-items: center;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .invest-visual {
+    position: relative;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .visual-stack {
+    position: relative;
+    padding-bottom: 25px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .main-visual-img {
+    height: 480px;
+    border-radius: 24px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(195, 155, 75, 0.15);
+    box-shadow: 0 15px 35px rgba(8, 44, 22, 0.06);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .visual-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(rgba(8,44,22,0.1), rgba(8,44,22,0.3));
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .metric-glass-card {
+    position: absolute;
+    bottom: -15px;
+    right: -15px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(195, 155, 75, 0.25);
+    border-radius: 16px;
+    padding: 22px 28px;
+    width: 220px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .metric-glass-card.secondary-metric {
+    top: -15px;
+    left: -15px;
+    bottom: auto;
+    right: auto;
+    border-color: rgba(195, 155, 75, 0.25);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .metric-glass-card h4 {
+    font-size: 32px;
+    color: var(--primary-color);
+    margin-bottom: 2px;
+    font-weight: 700;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .metric-glass-card p {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+    opacity: 0.8;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .invest-content {
+    padding-left: 10px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .invest-points-list {
+    margin-top: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .invest-point-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .bullet-gold-circle {
+    background-color: rgba(195, 155, 75, 0.12);
+    border: 1px solid rgba(195, 155, 75, 0.25);
+    color: var(--accent-color);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .invest-point-item h5 {
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 6px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .invest-point-item p {
+    font-size: 14.5px;
+    margin-bottom: 0;
+    line-height: 1.5;
+  }
+
+  /* Nearby Landmarks styling */
+  #SakriPlotsLanding-{{ section.id }} .landmarks-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .landmark-card {
+    background-color: var(--white);
+    border: 1px solid rgba(8, 44, 22, 0.06);
+    border-radius: 16px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(8, 44, 22, 0.015);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .landmark-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(195, 155, 75, 0.2);
+    box-shadow: 0 15px 30px rgba(195, 155, 75, 0.05);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .landmark-icon-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: rgba(195, 155, 75, 0.08);
+    color: var(--accent-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .landmark-card:hover .landmark-icon-circle {
+    background-color: var(--accent-color);
+    color: var(--white);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .landmark-card h4 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .landmark-card p {
+    font-size: 13px;
+    margin-bottom: 18px;
+    opacity: 0.75;
+    line-height: 1.45;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .landmark-distance {
+    margin-top: auto;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent-color);
+    background-color: rgba(195, 155, 75, 0.06);
+    border: 1px solid rgba(195, 155, 75, 0.15);
+    padding: 4px 14px;
+    border-radius: 30px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  /* Google Map Embed Section Layout */
+  #SakriPlotsLanding-{{ section.id }} .map-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .map-info {
+    padding-right: 15px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .map-detail-card {
+    display: flex;
+    gap: 15px;
+    background-color: var(--white);
+    border: 1px solid rgba(195, 155, 75, 0.15);
+    padding: 20px;
+    border-radius: 12px;
+    margin: 25px 0 35px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.01);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .detail-icon {
+    color: var(--accent-color);
+    margin-top: 2px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .map-detail-card h6 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .map-detail-card p {
+    font-size: 13.5px;
+    margin: 0;
+    line-height: 1.4;
+    opacity: 0.8;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .map-directions-btn {
+    padding: 14px 30px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .map-iframe-wrapper {
+    height: 400px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid var(--white);
+    box-shadow: 0 15px 35px rgba(8, 44, 22, 0.05);
+    position: relative;
+  }
+
+  /* Testimonials Grid */
+  #SakriPlotsLanding-{{ section.id }} .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .testimonial-card {
+    background-color: var(--white);
+    border: 1px solid rgba(195, 155, 75, 0.1);
+    border-radius: 20px;
+    padding: 35px 30px;
+    box-shadow: 0 10px 30px rgba(8, 44, 22, 0.015);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    transition: transform 0.3s ease;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .testimonial-card:hover {
+    transform: translateY(-5px);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .rating-stars {
+    color: var(--accent-color);
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .testimonial-text {
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.6;
+    opacity: 0.85;
+    margin-bottom: 25px;
+    color: var(--text-dark);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .buyer-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: auto;
+    border-top: 1px solid rgba(195, 155, 75, 0.12);
+    padding-top: 20px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .avatar-fallback {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    border: 1px solid var(--accent-color);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .buyer-profile h5 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--primary-color);
+    margin-bottom: 2px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .buyer-tag {
+    font-size: 12px;
+    color: var(--accent-color);
+    font-weight: 600;
+  }
+
+  /* Lead Capture Form Section Elements */
+  #SakriPlotsLanding-{{ section.id }} .form-card-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(8, 44, 22, 0.08);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .form-info-side {
+    background-color: var(--primary-color);
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    border-right: 1px solid rgba(195, 155, 75, 0.15);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .form-side-title {
+    font-size: 34px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .text-white {
+    color: var(--white);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .text-white-muted {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .form-perks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .perk-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--white);
+    font-size: 14.5px;
+    font-weight: 500;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .perk-item svg {
+    color: var(--accent-color);
+    flex-shrink: 0;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .form-inputs-side {
+    background-color: var(--white);
+    padding: 55px 45px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .form-box-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .input-row {
+    margin-bottom: 20px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .grid-2-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .input-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .input-field-group label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .input-field-group input, 
+  #SakriPlotsLanding-{{ section.id }} .input-field-group select, 
+  #SakriPlotsLanding-{{ section.id }} .input-field-group textarea {
+    font-family: 'Inter', sans-serif;
+    padding: 12px 16px;
+    font-size: 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background-color: #FAFBFD;
+    width: 100%;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    color: var(--text-dark);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .input-field-group input:focus, 
+  #SakriPlotsLanding-{{ section.id }} .input-field-group select:focus, 
+  #SakriPlotsLanding-{{ section.id }} .input-field-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    background-color: var(--white);
+    box-shadow: 0 0 0 3px var(--gold-glow);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .form-submit-btn {
+    font-size: 16px;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .form-success-alert {
+    background-color: rgba(37, 211, 102, 0.1);
+    border: 1px solid rgba(37, 211, 102, 0.3);
+    color: #128C7E;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .form-error-alert {
+    background-color: rgba(219, 68, 85, 0.1);
+    border: 1px solid rgba(219, 68, 85, 0.3);
+    color: #db4437;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* FAQ Accordion Styling */
+  #SakriPlotsLanding-{{ section.id }} .faq-accordion-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .faq-item {
+    background-color: var(--white);
+    border: 1px solid rgba(195, 155, 75, 0.15);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .faq-item.active {
+    border-color: var(--accent-color);
+    box-shadow: 0 4px 15px var(--gold-glow);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 22px 28px;
+    background: none;
+    border: none;
+    text-align: left;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 16.5px;
+    color: var(--primary-color);
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .faq-question:focus {
+    outline: none;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .faq-icon {
+    transition: transform 0.3s ease;
+    color: var(--accent-color);
+    flex-shrink: 0;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .faq-item.active .faq-icon {
+    transform: rotate(180deg);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-sizing: border-box;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .faq-answer p {
+    padding: 0 28px 24px 28px;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+    opacity: 0.8;
+  }
+
+  /* Luxury Footer Section */
+  #SakriPlotsLanding-{{ section.id }} .luxury-footer {
+    background-color: var(--primary-color);
+    border-top: 1px solid rgba(195, 155, 75, 0.2);
+    color: var(--white);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .brand-footer-text {
+    font-size: 30px;
+    color: var(--accent-color);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .footer-tagline {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    margin-bottom: 30px;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .trust-icons-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .trust-badge svg {
+    color: var(--accent-color);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .footer-divider {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.08);
+    margin: 25px 0;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .copyright-text {
+    font-size: 12.5px;
+    opacity: 0.5;
+    margin: 0;
+  }
+
+  /* Floating WhatsApp button */
+  #SakriPlotsLanding-{{ section.id }} .floating-whatsapp-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 99;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .whatsapp-sticky-icon {
+    width: 60px;
+    height: 60px;
+    background-color: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .whatsapp-sticky-icon:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Mobile Sticky Footer CTA Bar */
+  #SakriPlotsLanding-{{ section.id }} .mobile-sticky-cta-bar {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 65px;
+    z-index: 99;
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .sticky-cta-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--white);
+    height: 100%;
+    transition: background-color 0.3s ease;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .sticky-call {
+    background-color: var(--primary-color);
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .sticky-call:hover {
+    background-color: #0c4323;
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .sticky-book {
+    background-color: var(--accent-color);
+  }
+
+  #SakriPlotsLanding-{{ section.id }} .sticky-book:hover {
+    background-color: #b0893f;
+  }
+
+  /* RESPONSIVE MEDIA QUERIES (Mobile-first responsive adjustments) */
+  @media (max-width: 1100px) {
+    #SakriPlotsLanding-{{ section.id }} .highlights-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    #SakriPlotsLanding-{{ section.id }} .landmarks-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 900px) {
+    #SakriPlotsLanding-{{ section.id }} .invest-container {
+      grid-template-columns: 1fr;
+      gap: 50px;
+    }
+    
+    #SakriPlotsLanding-{{ section.id }} .map-container {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .map-info {
+      padding-right: 0;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .map-iframe-wrapper {
+      height: 350px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .form-card-wrapper {
+      grid-template-columns: 1fr;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .form-info-side {
+      padding: 40px 30px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .form-inputs-side {
+      padding: 40px 30px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .testimonials-grid {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    #SakriPlotsLanding-{{ section.id }} .py-large {
+      padding: 60px 0;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .header-actions {
+      display: none; /* Rely on Sticky Footer and CTA on Mobile */
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .hero-section {
+      padding: 80px 0 120px 0;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .hero-title {
+      font-size: 38px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .hero-subtitle {
+      font-size: 15.5px;
+      margin-bottom: 30px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .hero-actions {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .btn-large {
+      width: 100%;
+      padding: 14px 20px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .section-title {
+      font-size: 28px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .section-intro {
+      font-size: 15.5px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .highlights-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .highlight-card {
+      padding: 28px 20px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .main-visual-img {
+      height: 320px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .metric-glass-card {
+      padding: 16px 20px;
+      width: 170px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .metric-glass-card h4 {
+      font-size: 24px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .landmarks-grid {
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .landmark-card {
+      padding: 24px 18px;
+      flex-direction: row;
+      text-align: left;
+      align-items: center;
+      gap: 18px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .landmark-icon-circle {
+      width: 50px;
+      height: 50px;
+      margin-bottom: 0;
+      flex-shrink: 0;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .landmark-icon-circle svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .landmark-card h4 {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .landmark-card p {
+      font-size: 12.5px;
+      margin-bottom: 6px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .landmark-distance {
+      margin-top: 0;
+      font-size: 10px;
+      padding: 3px 10px;
+      align-self: flex-start;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .landmark-text-area {
+      display: flex;
+      flex-direction: column;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .grid-2-col {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .faq-question {
+      padding: 18px 20px;
+      font-size: 15px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .faq-answer p {
+      padding: 0 20px 18px 20px;
+      font-size: 13.5px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .trust-icons-row {
+      gap: 20px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .trust-badge {
+      font-size: 12px;
+    }
+
+    /* Show Sticky Footer CTA Bar on mobile only */
+    #SakriPlotsLanding-{{ section.id }} .mobile-sticky-cta-bar {
+      display: flex;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .floating-whatsapp-container {
+      bottom: 80px; /* Offset to avoid blocking the sticky bar */
+      right: 20px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .whatsapp-sticky-icon {
+      width: 50px;
+      height: 50px;
+    }
+
+    #SakriPlotsLanding-{{ section.id }} .whatsapp-sticky-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+</style>
+
+<!-- Custom JSON Schema settings for Shopify Theme Editor Customizer -->
+{% schema %}
+{
+  "name": "Sakri Plots Landing Page",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Luxury Branding & Contact Information"
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Developer / Brand Name",
+      "default": "Sakri Greens & Meadows"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Brand Logo (Optional)"
+    },
+    {
+      "type": "text",
+      "id": "phone_number",
+      "label": "Contact Phone Number",
+      "default": "+91 98765 43210"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "WhatsApp Contact Number",
+      "default": "+919876543210"
+    },
+    {
+      "type": "header",
+      "content": "Hero Area Config"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_bg",
+      "label": "Custom Hero Background Image",
+      "info": "Upload an aerial shot. If left blank, it will load the pre-packaged asset."
+    },
+    {
+      "type": "text",
+      "id": "hero_tagline",
+      "label": "Hero Tagline",
+      "default": "Premium Residential Plotting Project"
+    },
+    {
+      "type": "text",
+      "id": "hero_title_hindi",
+      "label": "Hindi Headline String",
+      "default": "Sakri Mein Apna Dream Plot"
+    },
+    {
+      "type": "text",
+      "id": "hero_title_english",
+      "label": "English Headline Accent",
+      "default": "Build Your Legacy Today"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subtitle",
+      "label": "Hero Supporting Subtitle",
+      "default": "Build your dream home or secure a high-growth asset in Bilaspur's most rapid growth corridor. Diverted, immediate registry-ready plots starting at highly affordable price points."
+    },
+    {
+      "type": "header",
+      "content": "Why Invest Config"
+    },
+    {
+      "type": "image_picker",
+      "id": "invest_img",
+      "label": "Why Invest Section Image"
+    },
+    {
+      "type": "header",
+      "content": "Interactive Google Map config"
+    },
+    {
+      "type": "text",
+      "id": "google_map_embed_url",
+      "label": "Google Maps Iframe Src URL",
+      "default": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14695.539201947262!2d82.0725595!3d22.0911762!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a280e557b779a1f%3A0xc3f1a6f8b6b23a9d!2sSakri%2C%20Chhattisgarh%20495001!5e0!3m2!1sen!2sin!4v1716480000000!5m2!1sen!2sin",
+      "info": "Search for your plot location on Google Maps, click share -> embed map, and extract the URL inside the src='...' parameter."
+    },
+    {
+      "type": "header",
+      "content": "Premium Theme Color Palette"
+    },
+    {
+      "type": "color",
+      "id": "primary_color",
+      "label": "Primary Luxury Green",
+      "default": "#082c16"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Branding Accent Gold",
+      "default": "#c39b4b"
+    },
+    {
+      "type": "color",
+      "id": "bg_light",
+      "label": "Secondary Creamy Beige",
+      "default": "#faf8f5"
+    },
+    {
+      "type": "color",
+      "id": "text_dark",
+      "label": "Charcoal Text Dark",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "text_light",
+      "label": "White Text Light",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sakri Plots Landing Page",
+      "category": "Real Estate"
+    }
+  ]
+}
+{% endschema %}

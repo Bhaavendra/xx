@@ -1,0 +1,12 @@
+{
+  "name": "Sakri Plots Landing Page",
+  "sections": {
+    "main": {
+      "type": "sakri-plots-landing",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
